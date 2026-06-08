@@ -1,0 +1,595 @@
+{% doc %}
+  @prompt
+    Create a horizontal scrolling image gallery section with the following requirements:
+    - Display 5 to 10 portrait/vertical rectangle images in a row, scrolling smoothly horizontally (infinite/seamless auto-scroll like a marquee)
+    - Each image slot is a vertical rectangle (portrait ratio, e.g. 3:4 or 9:16)
+    - Images scroll continuously left with smooth animation (no gaps, seamless loop)
+    - A center divider or pause button in the middle (like a before/after split: left side labeled OTHER FLAGS, right side labeled ALLEGIANCE with small colored badge labels in top corners)
+    - Merchant can upload 5–10 images via theme editor settings
+    - Merchant can adjust: scroll speed, section background color, badge label text and color (left and right), image height/width ratio
+    - Section background color is customizable (default dark navy #0D1B2A)
+    - Badge labels in top-left and top-right corners with customizable text and background color
+    - Responsive on mobile
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-scroll-gallery-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    overflow: hidden;
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    display: block;
+  }
+
+  .ai-scroll-gallery-container-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: {{ block.settings.image_height }}px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ai-scroll-gallery-track-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.image_gap }}px;
+    animation: ai-scroll-{{ ai_gen_id }} {{ block.settings.scroll_speed }}s linear infinite;
+    will-change: transform;
+  }
+
+  .ai-scroll-gallery-track-{{ ai_gen_id }}.paused {
+    animation-play-state: paused;
+  }
+
+  .ai-scroll-gallery-image-wrapper-{{ ai_gen_id }} {
+    flex-shrink: 0;
+    width: {{ block.settings.image_width }}px;
+    height: {{ block.settings.image_height }}px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-scroll-gallery-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ai-scroll-gallery-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-scroll-gallery-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-scroll-gallery-divider-{{ ai_gen_id }} {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: {{ block.settings.divider_width }}px;
+    height: 100%;
+    background-color: {{ block.settings.divider_color }};
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .ai-scroll-gallery-pause-btn-{{ ai_gen_id }} {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: {{ block.settings.pause_button_bg }};
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    color: {{ block.settings.pause_button_icon_color }};
+  }
+
+  .ai-scroll-gallery-pause-btn-{{ ai_gen_id }}:hover {
+    transform: scale(1.1);
+    background-color: {{ block.settings.pause_button_hover_bg }};
+  }
+
+  .ai-scroll-gallery-pause-btn-{{ ai_gen_id }} svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ai-scroll-gallery-badge-{{ ai_gen_id }} {
+    position: absolute;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 4px;
+    z-index: 5;
+    letter-spacing: 1px;
+  }
+
+  .ai-scroll-gallery-badge-left-{{ ai_gen_id }} {
+    top: 20px;
+    left: 20px;
+    background-color: {{ block.settings.badge_left_bg }};
+    color: {{ block.settings.badge_left_text_color }};
+  }
+
+  .ai-scroll-gallery-badge-right-{{ ai_gen_id }} {
+    top: 20px;
+    right: 20px;
+    background-color: {{ block.settings.badge_right_bg }};
+    color: {{ block.settings.badge_right_text_color }};
+  }
+
+  @keyframes ai-scroll-{{ ai_gen_id }} {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-scroll-gallery-container-{{ ai_gen_id }} {
+      height: {{ block.settings.mobile_image_height }}px;
+    }
+
+    .ai-scroll-gallery-image-wrapper-{{ ai_gen_id }} {
+      width: {{ block.settings.mobile_image_width }}px;
+      height: {{ block.settings.mobile_image_height }}px;
+    }
+
+    .ai-scroll-gallery-divider-{{ ai_gen_id }} {
+      width: {{ block.settings.mobile_divider_width }}px;
+    }
+
+    .ai-scroll-gallery-pause-btn-{{ ai_gen_id }} {
+      width: 40px;
+      height: 40px;
+    }
+
+    .ai-scroll-gallery-badge-{{ ai_gen_id }} {
+      padding: 6px 12px;
+      font-size: 10px;
+    }
+
+    .ai-scroll-gallery-badge-left-{{ ai_gen_id }} {
+      top: 10px;
+      left: 10px;
+    }
+
+    .ai-scroll-gallery-badge-right-{{ ai_gen_id }} {
+      top: 10px;
+      right: 10px;
+    }
+  }
+{% endstyle %}
+
+<horizontal-scroll-gallery-{{ ai_gen_id }} class="ai-scroll-gallery-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.badge_left_text != blank %}
+    <div class="ai-scroll-gallery-badge-{{ ai_gen_id }} ai-scroll-gallery-badge-left-{{ ai_gen_id }}">
+      {{ block.settings.badge_left_text }}
+    </div>
+  {% endif %}
+
+  {% if block.settings.badge_right_text != blank %}
+    <div class="ai-scroll-gallery-badge-{{ ai_gen_id }} ai-scroll-gallery-badge-right-{{ ai_gen_id }}">
+      {{ block.settings.badge_right_text }}
+    </div>
+  {% endif %}
+
+  <div class="ai-scroll-gallery-container-{{ ai_gen_id }}">
+    <div class="ai-scroll-gallery-track-{{ ai_gen_id }}" data-track>
+      {% liquid
+        assign images_array = ''
+        assign image_count = 0
+
+        for i in (1..10)
+          assign image_key = 'image_' | append: i
+          assign current_image = block.settings[image_key]
+          
+          if current_image != blank
+            assign image_count = image_count | plus: 1
+            assign images_array = images_array | append: i | append: ','
+          endif
+        endfor
+
+        assign images_list = images_array | split: ','
+      %}
+
+      {% if image_count > 0 %}
+        {% for iteration in (1..2) %}
+          {% for image_index in images_list %}
+            {% if image_index != blank %}
+              {% assign image_key = 'image_' | append: image_index %}
+              {% assign current_image = block.settings[image_key] %}
+              
+              <div class="ai-scroll-gallery-image-wrapper-{{ ai_gen_id }}">
+                <img
+                  src="{{ current_image | image_url: width: 800 }}"
+                  alt="{{ current_image.alt | escape }}"
+                  loading="lazy"
+                  class="ai-scroll-gallery-image-{{ ai_gen_id }}"
+                  width="{{ block.settings.image_width }}"
+                  height="{{ block.settings.image_height }}"
+                >
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% else %}
+        {% for i in (1..10) %}
+          <div class="ai-scroll-gallery-image-wrapper-{{ ai_gen_id }}">
+            <div class="ai-scroll-gallery-placeholder-{{ ai_gen_id }}">
+              {{ 'image' | placeholder_svg_tag }}
+            </div>
+          </div>
+        {% endfor %}
+        {% for i in (1..10) %}
+          <div class="ai-scroll-gallery-image-wrapper-{{ ai_gen_id }}">
+            <div class="ai-scroll-gallery-placeholder-{{ ai_gen_id }}">
+              {{ 'image' | placeholder_svg_tag }}
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if block.settings.show_divider %}
+      <div class="ai-scroll-gallery-divider-{{ ai_gen_id }}">
+        {% if block.settings.show_pause_button %}
+          <button class="ai-scroll-gallery-pause-btn-{{ ai_gen_id }}" data-pause-btn aria-label="Pause scrolling">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-pause-icon>
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-play-icon style="display: none;">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</horizontal-scroll-gallery-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class HorizontalScrollGallery{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.track = this.querySelector('[data-track]');
+        this.pauseBtn = this.querySelector('[data-pause-btn]');
+        this.pauseIcon = this.querySelector('[data-pause-icon]');
+        this.playIcon = this.querySelector('[data-play-icon]');
+        this.isPaused = false;
+      }
+
+      connectedCallback() {
+        if (this.pauseBtn) {
+          this.pauseBtn.addEventListener('click', () => this.togglePause());
+        }
+      }
+
+      togglePause() {
+        this.isPaused = !this.isPaused;
+        
+        if (this.isPaused) {
+          this.track.classList.add('paused');
+          this.pauseIcon.style.display = 'none';
+          this.playIcon.style.display = 'block';
+          this.pauseBtn.setAttribute('aria-label', 'Play scrolling');
+        } else {
+          this.track.classList.remove('paused');
+          this.pauseIcon.style.display = 'block';
+          this.playIcon.style.display = 'none';
+          this.pauseBtn.setAttribute('aria-label', 'Pause scrolling');
+        }
+      }
+    }
+
+    customElements.define('horizontal-scroll-gallery-{{ ai_gen_id }}', HorizontalScrollGallery{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Horizontal scroll gallery",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "paragraph",
+      "content": "Upload 5-10 portrait images for best results. Images will scroll continuously in a seamless loop."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_9",
+      "label": "Image 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_10",
+      "label": "Image 10"
+    },
+    {
+      "type": "header",
+      "content": "Image dimensions"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Desktop image width",
+      "min": 150,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 250
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Desktop image height",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "unit": "px",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_width",
+      "label": "Mobile image width",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_height",
+      "label": "Mobile image height",
+      "min": 150,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "image_gap",
+      "label": "Gap between images",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Scroll settings"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "label": "Scroll speed",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "s",
+      "default": 40,
+      "info": "Lower number = faster scroll"
+    },
+    {
+      "type": "header",
+      "content": "Center divider"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show center divider",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "divider_width",
+      "label": "Desktop divider width",
+      "min": 40,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_divider_width",
+      "label": "Mobile divider width",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Pause button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pause_button",
+      "label": "Show pause button",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "pause_button_bg",
+      "label": "Button background",
+      "default": "#6d388b"
+    },
+    {
+      "type": "color",
+      "id": "pause_button_hover_bg",
+      "label": "Button hover background",
+      "default": "#5a2d73"
+    },
+    {
+      "type": "color",
+      "id": "pause_button_icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Badge labels"
+    },
+    {
+      "type": "text",
+      "id": "badge_left_text",
+      "label": "Left badge text",
+      "default": "OTHER FLAGS"
+    },
+    {
+      "type": "color",
+      "id": "badge_left_bg",
+      "label": "Left badge background",
+      "default": "#6d388b"
+    },
+    {
+      "type": "color",
+      "id": "badge_left_text_color",
+      "label": "Left badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "text",
+      "id": "badge_right_text",
+      "label": "Right badge text",
+      "default": "ALLEGIANCE"
+    },
+    {
+      "type": "color",
+      "id": "badge_right_bg",
+      "label": "Right badge background",
+      "default": "#690e0e"
+    },
+    {
+      "type": "color",
+      "id": "badge_right_text_color",
+      "label": "Right badge text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#0D1B2A"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Horizontal scroll gallery"
+    }
+  ]
+}
+{% endschema %}

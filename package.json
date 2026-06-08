@@ -1,0 +1,15 @@
+{
+  "name": "gema-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shopify theme rebuild from ThemeTemplates.",
+  "scripts": {
+    "audit": "node tools/audit-theme.js",
+    "check:json": "node tools/validate-theme.js --json-only",
+    "check:js": "node tools/check-js-syntax.js",
+    "check:special-js": "node tools/js-special-char-audit.js",
+    "check": "node tools/validate-theme.js && node tools/check-js-syntax.js && node tools/js-special-char-audit.js",
+    "theme-check": "shopify theme check"
+  },
+  "devDependencies": {}
+}

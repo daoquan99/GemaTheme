@@ -1,0 +1,12 @@
+node_modules/
+.shopify/
+.theme-check/
+.cache/
+dist/
+tmp/
+*.log
+*.clean.js.txt
+deob.log
+coverage/
+.DS_Store
+Thumbs.db
