@@ -1,31 +1,36 @@
 # Theme Check Baseline
 
 Generated during Phase 1 after the local JSON, Liquid schema, and JavaScript syntax checks passed.
+Updated during Phase 2.1 after parser errors were fixed.
+Updated during Phase 2.2 after Shopify upload smoke testing passed.
+Updated during Phase 2.3 after browser interaction smoke testing passed.
 
 ## Summary
 
-- Shopify Theme Check still fails.
-- Remaining baseline: 13 errors and about 57 warnings.
-- The fixed Phase 1 errors were parser-blocking external scripts and the invalid `templates` property in `sections/email-signup-banner.liquid`.
-- Most remaining errors are Liquid parser limitations around dynamic HTML tag names like `<{% if ... %}a{% else %}div{% endif %}>`.
+- Shopify Theme Check now passes with 0 errors.
+- Current baseline: 0 errors and 82 warnings across 42 files.
+- Phase 2.1 fixed the dynamic HTML tag parser errors and the `snippets/facet-block.liquid` `details`/`div` mismatch.
+- Phase 2.2 fixed Shopify upload validation by converting JSON `display_id` settings from boolean `false` to empty strings.
+- Phase 2.3 fixed the `StickyHeader` compiled script syntax error in `sections/header.liquid`.
+- Remaining warnings are non-blocking cleanup items.
 
-## Remaining Errors
+## Fixed Errors
 
 | File | Line | Check | Next action |
 | --- | ---: | --- | --- |
-| `blocks/cart-drawer_items.liquid` | 101 | `LiquidHTMLSyntaxError` | Refactor dynamic title tag into explicit `if/else` markup. |
-| `blocks/product_bundle-offer.liquid` | 44 | `LiquidHTMLSyntaxError` | Refactor dynamic custom element opening tag. |
-| `blocks/product_sticky-atc.liquid` | 193 | `LiquidHTMLSyntaxError` | Refactor dynamic closing tag for secondary variant selector. |
-| `blocks/review-avatars.liquid` | 21 | `LiquidHTMLSyntaxError` | Refactor dynamic `a/div` wrapper. |
-| `sections/announcement-bar.liquid` | 56 | `LiquidHTMLSyntaxError` | Refactor dynamic section wrapper tag. |
-| `sections/header.liquid` | 223 | `LiquidHTMLSyntaxError` | Refactor dynamic header wrapper tag. |
-| `sections/logo-list.liquid` | 82 | `LiquidHTMLSyntaxError` | Refactor dynamic link/container tag. |
-| `sections/results.liquid` | 186 | `LiquidHTMLSyntaxError` | Refactor dynamic result wrapper tag. |
-| `snippets/bundle-offer.liquid` | 41 | `LiquidHTMLSyntaxError` | Refactor dynamic custom element opening tag. |
-| `snippets/facet-block.liquid` | 186 | `LiquidHTMLSyntaxError` | Normalize `details`/`div` branching so tags close in one branch. |
-| `snippets/header-logo.liquid` | 10 | `LiquidHTMLSyntaxError` | Refactor dynamic `a/div` logo wrapper. |
-| `snippets/review-avatars.liquid` | 21 | `LiquidHTMLSyntaxError` | Refactor dynamic `a/div` wrapper. |
-| `snippets/upsell-block.liquid` | 34 | `LiquidHTMLSyntaxError` | Refactor dynamic `product-recommendations/div` wrapper. |
+| `blocks/cart-drawer_items.liquid` | 101 | `LiquidHTMLSyntaxError` | Fixed. |
+| `blocks/product_bundle-offer.liquid` | 44 | `LiquidHTMLSyntaxError` | Fixed. |
+| `blocks/product_sticky-atc.liquid` | 193 | `LiquidHTMLSyntaxError` | Fixed. |
+| `blocks/review-avatars.liquid` | 21 | `LiquidHTMLSyntaxError` | Fixed. |
+| `sections/announcement-bar.liquid` | 56 | `LiquidHTMLSyntaxError` | Fixed. |
+| `sections/header.liquid` | 223 | `LiquidHTMLSyntaxError` | Fixed. |
+| `sections/logo-list.liquid` | 82 | `LiquidHTMLSyntaxError` | Fixed. |
+| `sections/results.liquid` | 186 | `LiquidHTMLSyntaxError` | Fixed. |
+| `snippets/bundle-offer.liquid` | 41 | `LiquidHTMLSyntaxError` | Fixed. |
+| `snippets/facet-block.liquid` | 186 | `LiquidHTMLSyntaxError` | Fixed. |
+| `snippets/header-logo.liquid` | 10 | `LiquidHTMLSyntaxError` | Fixed. |
+| `snippets/review-avatars.liquid` | 21 | `LiquidHTMLSyntaxError` | Fixed. |
+| `snippets/upsell-block.liquid` | 34 | `LiquidHTMLSyntaxError` | Fixed. |
 
 ## Warning Groups
 
@@ -34,3 +39,4 @@ Generated during Phase 1 after the local JSON, Liquid schema, and JavaScript syn
 - Unused assigns in several product/cart/media blocks.
 - Undefined object warnings inherited from the imported theme.
 - Deprecated default fonts in `config/settings_schema.json`.
+- Unclosed HTML warnings in bundle offer title-link branches remain warnings, not parser errors.

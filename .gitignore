@@ -10,3 +10,7 @@ deob.log
 coverage/
 .DS_Store
 Thumbs.db
+
+
+.agents/
+AGENTS.md

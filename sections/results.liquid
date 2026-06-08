@@ -183,12 +183,21 @@
               assign delay = delay | plus: settings.animation_duration
             endif
           %}
-          <{% if section.settings.enable_animations %}results-container{% else %}div{% endif %}
-            class="results__rows-container display-block"
-            data-style="{{ section.settings.style }}"
-            data-duration="{{ section.settings.animation_duration }}"
-            data-delay="{{ delay }}"
-          >
+          {% if section.settings.enable_animations %}
+            <results-container
+              class="results__rows-container display-block"
+              data-style="{{ section.settings.style }}"
+              data-duration="{{ section.settings.animation_duration }}"
+              data-delay="{{ delay }}"
+            >
+          {% else %}
+            <div
+              class="results__rows-container display-block"
+              data-style="{{ section.settings.style }}"
+              data-duration="{{ section.settings.animation_duration }}"
+              data-delay="{{ delay }}"
+            >
+          {% endif %}
             {%- for row in section.blocks -%}
               <div class="results__row results__row--{{ section.settings.style }}{% if section.settings.result_layout == 'vertical' %} results__row--vertical{% endif %}">
                 <div
@@ -275,7 +284,11 @@
                 </div>
               </div>
             {%- endfor -%}
-          </{% if section.settings.enable_animations %}results-container{% else %}div{% endif %}>
+          {% if section.settings.enable_animations %}
+            </results-container>
+          {% else %}
+            </div>
+          {% endif %}
           {%- unless section.settings.caption == blank -%}
             <div class="results__caption">
               {{ section.settings.caption }}

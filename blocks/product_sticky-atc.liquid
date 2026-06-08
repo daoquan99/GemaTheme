@@ -84,14 +84,19 @@
         </div>
         {%- if block.settings.mobile_variant_picker or block.settings.desktop_variant_picker -%}
           {% unless product.has_only_default_variant %}
-            <secondary-variant-select{% if block.settings.picker_type == 'separate' %}-separate{% endif %}
+            {% capture sticky_variant_picker_attributes %}
               id="StickyAtcVariantPicker-{{ section.id }}"
               class="sticky-atc__picker--{{ block.settings.picker_type }} no-js-hidden{% unless block.settings.mobile_variant_picker %} mobile-hidden{% endunless %}{% unless block.settings.desktop_variant_picker %} desktop-hidden{% endunless %}"
               data-section="{{ section.id }}"
               data-url="{{ product.url }}"
               data-update-url="true"
               style='--options-count: {{ product.options.size }}'
-            >
+            {% endcapture %}
+            {% if block.settings.picker_type == 'separate' %}
+              <secondary-variant-select-separate {{ sticky_variant_picker_attributes }}>
+            {% else %}
+              <secondary-variant-select {{ sticky_variant_picker_attributes }}>
+            {% endif %}
             {% if block.settings.picker_type == 'combined' %}
               <div class="product-form__input">
                 <div class="select no-background color-{{ settings.pickers_color_scheme }} accent-color-{{ settings.pickers_overlay_color }} accent-2-color-{{ settings.pickers_text_color }}">
@@ -190,7 +195,11 @@
             <script type="application/json">
                 {{ product.variants | json }}
             </script>
-          </secondary-variant-select{% if block.settings.picker_type == 'separate' %}-separate{% endif %}>
+            {% if block.settings.picker_type == 'separate' %}
+              </secondary-variant-select-separate>
+            {% else %}
+              </secondary-variant-select>
+            {% endif %}
         {% endunless %}
       {%- endif -%}
     </div>

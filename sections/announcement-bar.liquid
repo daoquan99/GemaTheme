@@ -53,7 +53,11 @@
 %}
 
 {% if displayed %}
-  <{% if section.settings.sticky_type != 'none' %}sticky-announcement data-sticky-type="{{ section.settings.sticky_type }}"{% else %}div{% endif %}>
+  {% if section.settings.sticky_type != 'none' %}
+    <sticky-announcement data-sticky-type="{{ section.settings.sticky_type }}">
+  {% else %}
+    <div>
+  {% endif %}
     <div
       class="announcement-bar announcement-bar-{{ section.id }} section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} gradient {{ section.settings.visibility }}"
       role="region"
@@ -94,7 +98,11 @@
       {% endif %}
     </div>
   </div>
-  </{% if section.settings.sticky_type != 'none' %}sticky-announcement{% else %}div{% endif %}>
+  {% if section.settings.sticky_type != 'none' %}
+    </sticky-announcement>
+  {% else %}
+    </div>
+  {% endif %}
 {% endif %}
 
 <script>

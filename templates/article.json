@@ -160,7 +160,7 @@
         "email-form"
       ],
       "settings": {
-        "display_id": false,
+        "display_id": "",
         "visibility": "always-display",
         "button_type": "solid",
         "button_label": "Sign up",

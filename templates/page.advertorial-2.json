@@ -2030,7 +2030,7 @@
         ],
         "name": "Custom Columns V2",
         "settings": {
-          "display_id": false,
+          "display_id": "",
           "visibility": "always-display",
           "color_scheme": "background-1",
           "custom_colors_background": "#ffffff",
@@ -3963,7 +3963,7 @@
         ],
         "name": "Custom Columns V2",
         "settings": {
-          "display_id": false,
+          "display_id": "",
           "visibility": "always-display",
           "color_scheme": "background-1",
           "custom_colors_background": "#ffffff",
@@ -4080,7 +4080,7 @@
         ],
         "name": "Rich text",
         "settings": {
-          "display_id": false,
+          "display_id": "",
           "visibility": "always-display",
           "desktop_content_position": "center",
           "desktop_content_alignment": "center",

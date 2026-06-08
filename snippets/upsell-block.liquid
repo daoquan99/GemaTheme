@@ -31,7 +31,7 @@
   endif
 %}
 
-<{% if is_recommendation %}product-recommendations{% else %}div{% endif %}
+{% capture upsells_container_attributes %}
   class='{{ type }}-upsells-container upsells-container{% if item_count > 1 and block.settings.stacking == 'column' %} upsells-container--stacked-columns{% endif %}{% if item_count > 1 and block.settings.stacking == 'slider' %} side-margins-negative{% endif %}{% if is_recommendation %} display-block{% endif %}'
   style="
     --item-count: {{ item_count }};
@@ -57,7 +57,12 @@
     data-is-upsell-block="true"
   {% endif %}
   {{ block.shopify_attributes }}
->
+{% endcapture %}
+{% if is_recommendation %}
+  <product-recommendations {{ upsells_container_attributes }}>
+{% else %}
+  <div {{ upsells_container_attributes }}>
+{% endif %}
   {% if item_count == 0 and is_recommendation != true %}
     <h4 class='center'>Assign upsell products in block settings</h4>
   {% endif %}
@@ -387,7 +392,11 @@
         </div>
       </splide-component>
     {% endif %}
-</{% if is_recommendation %}product-recommendations{% else %}div{% endif %}>
+{% if is_recommendation %}
+  </product-recommendations>
+{% else %}
+  </div>
+{% endif %}
 
 {% if product_list.count == hidden_products and product_list.count > 0 %}
   <style>

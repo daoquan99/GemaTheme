@@ -183,28 +183,47 @@
     endif
   %}
   <div class="js-filter" data-index="{{ index }}">
-    <details
-      id="Details-{{ index }}-{{ section_id }}"
-      class="{% if is_desktop_horizontal %}disclosure-has-popup facets__disclosure{% else %}facets__disclosure-vertical{% endif %}"
-      {% if open %}open{% endif %}
-    >
-      <summary class="facets__summary caption-large focus-offset">
-        <div>
-          <span>
-            {{- filter.label | escape -}}
-            {% if is_desktop_vertical and filter_type != 'price_range' %}
-              <span class="facets__selected no-js-hidden{% if filter.active_values.size == 0 %} hidden{% endif %}">
-                ({{ filter.active_values.size }})
-              </span>
-            {% endif %}
-          </span>
-          {% render 'icon-caret' %}
-        </div>
-      </summary>
     {% if is_accordion %}
+      <details
+        id="Details-{{ index }}-{{ section_id }}"
+        class="{% if is_desktop_horizontal %}disclosure-has-popup facets__disclosure{% else %}facets__disclosure-vertical{% endif %}"
+        {% if open %}open{% endif %}
+      >
+        <summary class="facets__summary caption-large focus-offset">
+          <div>
+            <span>
+              {{- filter.label | escape -}}
+              {% if is_desktop_vertical and filter_type != 'price_range' %}
+                <span class="facets__selected no-js-hidden{% if filter.active_values.size == 0 %} hidden{% endif %}">
+                  ({{ filter.active_values.size }})
+                </span>
+              {% endif %}
+            </span>
+            {% render 'icon-caret' %}
+          </div>
+        </summary>
         <div class="hidden"></div>
       </details>
       <div class="drawer__submenu-content-wrapper">
+    {% else %}
+      <details
+        id="Details-{{ index }}-{{ section_id }}"
+        class="{% if is_desktop_horizontal %}disclosure-has-popup facets__disclosure{% else %}facets__disclosure-vertical{% endif %}"
+        {% if open %}open{% endif %}
+      >
+        <summary class="facets__summary caption-large focus-offset">
+          <div>
+            <span>
+              {{- filter.label | escape -}}
+              {% if is_desktop_vertical and filter_type != 'price_range' %}
+                <span class="facets__selected no-js-hidden{% if filter.active_values.size == 0 %} hidden{% endif %}">
+                  ({{ filter.active_values.size }})
+                </span>
+              {% endif %}
+            </span>
+            {% render 'icon-caret' %}
+          </div>
+        </summary>
     {% endif %}
       <div
         id="Facet-{{ index }}-{{ section_id }}"

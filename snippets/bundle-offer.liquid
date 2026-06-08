@@ -38,7 +38,8 @@
       {{ block.settings.title_text }}
     </h3>
   {% endif %}
-  <{% if is_separate %}bundle-deals id="bundle-deals-{{ section.id }}-{{ block.id }}"{% else %}main-bundle-offer id="MainBundleOffer-{{ section.id }}-{{ block.id }}"{% endif %} 
+  {% capture bundle_offer_container_attributes %}
+    {% if is_separate %}id="bundle-deals-{{ section.id }}-{{ block.id }}"{% else %}id="MainBundleOffer-{{ section.id }}-{{ block.id }}"{% endif %}
     data-section="{{ section.id }}-{{ block.id }}"
     data-percentage-left="{{ total_percentage_left_multiplier }}" 
     data-fixed-discount="{{ total_fixed_discount }}" 
@@ -48,7 +49,12 @@
     data-skip-non-existent='true'
     data-skip-unavailable="{{ block.settings.skip_unavailable }}"
     class='bundle-offer-container custom-border custom-border-radius color-{{ block.settings.color_scheme }} accent-color-{{ block.settings.accent_color }} display-block'
-  >
+  {% endcapture %}
+  {% if is_separate %}
+    <bundle-deals {{ bundle_offer_container_attributes }}>
+  {% else %}
+    <main-bundle-offer {{ bundle_offer_container_attributes }}>
+  {% endif %}
     {% if block.settings.product_1 != blank %}
       {% liquid
         assign current_product = block.settings.product_1
@@ -65,7 +71,7 @@
         assign total_price = total_price | plus: price
         assign total_compare_price = total_compare_price | plus: compare_price
       %}
-      <{% if is_main %}product-info-upsell{% else %}div{% endif %}
+      {% capture bundle_item_attributes %}
         class='upsell{% if is_main %} main-offer-item main-offer-item-{{ section.id }}{% endif %}'
         data-selected="true"
         data-id="{{ current_product.first_available_variant.id }}"
@@ -81,7 +87,12 @@
           data-fixed-discount="{{ fixed_discount }}"
           data-money-format="{{ shop.money_format }}"
         {% endif %}
-      >
+      {% endcapture %}
+      {% if is_main %}
+        <product-info-upsell {{ bundle_item_attributes }}>
+      {% else %}
+        <div {{ bundle_item_attributes }}>
+      {% endif %}
         <div class='upsell__container bundle-deals__product-js {{ block.settings.product_1_top_padding }} {{ block.settings.product_1_bottom_padding }}' data-product-id="{{ current_product.id }}">
           <input
             type="checkbox"
@@ -238,7 +249,11 @@
             {% endif %}
           </div>
         </div>
-      </{% if is_main %}product-info-upsell{% else %}div{% endif %}>
+      {% if is_main %}
+        </product-info-upsell>
+      {% else %}
+        </div>
+      {% endif %}
     {% endif %}
     {% if block.settings.product_2 != blank %}
       {% liquid
@@ -256,7 +271,7 @@
         assign total_price = total_price | plus: price
         assign total_compare_price = total_compare_price | plus: compare_price
       %}
-      <{% if is_main %}product-info-upsell{% else %}div{% endif %}
+      {% capture bundle_item_attributes %}
         class='upsell{% if is_main %} main-offer-item main-offer-item-{{ section.id }}{% endif %}'
         data-selected="true"
         data-id="{{ current_product.first_available_variant.id }}"
@@ -272,7 +287,12 @@
           data-fixed-discount="{{ fixed_discount }}"
           data-money-format="{{ shop.money_format }}"
         {% endif %}
-      >
+      {% endcapture %}
+      {% if is_main %}
+        <product-info-upsell {{ bundle_item_attributes }}>
+      {% else %}
+        <div {{ bundle_item_attributes }}>
+      {% endif %}
         <div class='bundle-offer__divider flex-center'>
           <span>&nbsp</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
@@ -436,7 +456,11 @@
             {% endif %}
           </div>
         </div>
-      </{% if is_main %}product-info-upsell{% else %}div{% endif %}>
+      {% if is_main %}
+        </product-info-upsell>
+      {% else %}
+        </div>
+      {% endif %}
     {% endif %}
     {% if block.settings.product_3 != blank %}
       {% liquid
@@ -454,7 +478,7 @@
         assign total_price = total_price | plus: price
         assign total_compare_price = total_compare_price | plus: compare_price
       %}
-      <{% if is_main %}product-info-upsell{% else %}div{% endif %}
+      {% capture bundle_item_attributes %}
         class='upsell{% if is_main %} main-offer-item main-offer-item-{{ section.id }}{% endif %}'
         data-selected="true"
         data-id="{{ current_product.first_available_variant.id }}"
@@ -470,7 +494,12 @@
           data-fixed-discount="{{ fixed_discount }}"
           data-money-format="{{ shop.money_format }}"
         {% endif %}
-      >
+      {% endcapture %}
+      {% if is_main %}
+        <product-info-upsell {{ bundle_item_attributes }}>
+      {% else %}
+        <div {{ bundle_item_attributes }}>
+      {% endif %}
         <div class='bundle-offer__divider flex-center'>
           <span>&nbsp</span>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
@@ -634,7 +663,11 @@
             {% endif %}
           </div>
         </div>
-      </{% if is_main %}product-info-upsell{% else %}div{% endif %}>
+      {% if is_main %}
+        </product-info-upsell>
+      {% else %}
+        </div>
+      {% endif %}
     {% endif %}
     {% if is_separate or block.settings.show_footer %}
       <div class="bundle-offer__footer flex-space-between">
@@ -653,7 +686,11 @@
         </div>
       </div>
     {% endif %}
-  </{% if is_separate %}bundle-deals{% else %}main-bundle-offer{% endif %}>
+  {% if is_separate %}
+    </bundle-deals>
+  {% else %}
+    </main-bundle-offer>
+  {% endif %}
   {% if is_separate %}
     <product-form class="product-form" data-section="{{ section.id }}-{{ block.id }}" data-include-pdp-upsells="{{ block.settings.include_pdp_upsells }}">
       <div class="product-form__error-message-wrapper" role="alert" hidden>
