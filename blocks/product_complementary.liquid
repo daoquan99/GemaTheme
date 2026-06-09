@@ -1,3 +1,6 @@
+{% render 'secondary-script', script: 'secondary-product-recommendations.js' %}
+{% render 'secondary-script', script: 'secondary-slider.js' %}
+{% render 'secondary-script', script: 'secondary-slideshow.js' %}
 {% if product %}
   <product-recommendations
     class="complementary-products quick-add-hidden no-js-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}"

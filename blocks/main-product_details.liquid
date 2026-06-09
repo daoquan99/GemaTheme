@@ -1,3 +1,4 @@
+{% render 'secondary-script', script: 'main-product-info.js' %}
 {% liquid
   assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src'
 

@@ -1,3 +1,4 @@
+{% render 'secondary-script', script: 'main-dynamic-dates.js' %}
 <dynamic-dates
   class="estimated-shipping{% if block.settings.icon_alignment == 'middle' %} estimated-shipping--align-center{% endif %} {{ block.settings.visibility }}"
   data-date-format="{{ block.settings.date_format }}"

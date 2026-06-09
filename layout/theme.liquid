@@ -22,7 +22,14 @@
     %}
 
     <script src="{{ 'main.js' | asset_url }}" defer="defer" data-defer="true" data-is-rtl="{{ is_rtl }}" data-country-list-function="{{ settings.country_list_function }}" data-country-list="{{ settings.country_list }}" data-country-list-error="{{ settings.country_invalid_error_msg }}"></script>
+    <script src="{{ 'main-cart.js' | asset_url }}" defer="defer" data-main-script="main-cart.js"></script>
+    <script src="{{ 'main-search-form.js' | asset_url }}" defer="defer" data-main-script="main-search-form.js"></script>
     <script src="{{ 'secondary.js' | asset_url }}" defer="defer" data-defer="true" data-is-rtl="{{ is_rtl }}"></script>
+    <script src="{{ 'secondary-copy-button.js' | asset_url }}" defer="defer" data-secondary-script="secondary-copy-button.js"></script>
+    <script src="{{ 'secondary-header.js' | asset_url }}" defer="defer" data-secondary-script="secondary-header.js"></script>
+    <script src="{{ 'secondary-localization-form.js' | asset_url }}" defer="defer" data-secondary-script="secondary-localization-form.js"></script>
+    <script src="{{ 'secondary-modal-media.js' | asset_url }}" defer="defer" data-secondary-script="secondary-modal-media.js"></script>
+    <script src="{{ 'secondary-sticky.js' | asset_url }}" defer="defer" data-secondary-script="secondary-sticky.js"></script>
 
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

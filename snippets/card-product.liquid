@@ -1,3 +1,4 @@
+{% render 'secondary-script', script: 'main-product-form.js' %}
 {% comment %}
   Renders a product card
 
@@ -54,6 +55,9 @@
       endfor
     endif
   -%}
+  {% if has_swatches %}
+    {% render 'secondary-script', script: 'main-variant-selects.js' %}
+  {% endif %}
   <div class="card-wrapper product-card-wrapper underline-links-hover">
     <div
       class="

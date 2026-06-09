@@ -1,3 +1,5 @@
+{% render 'secondary-script', script: 'main-product-bundles.js' %}
+{% render 'secondary-script', script: 'main-product-form.js' %}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;

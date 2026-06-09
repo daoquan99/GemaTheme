@@ -1,4 +1,5 @@
-class MainSearch extends SearchForm {
+const SearchFormBase = window.GemaTheme?.SearchForm || window.SearchForm;
+class MainSearch extends SearchFormBase {
   constructor() {
     super();
     this.allSearchInputs = document.querySelectorAll('input[type="search"]');
@@ -46,4 +47,4 @@ class MainSearch extends SearchForm {
   }
 }
 
-customElements.define('main-search', MainSearch);
+if (!customElements.get('main-search')) customElements.define('main-search', MainSearch);

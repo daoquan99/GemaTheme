@@ -1,3 +1,5 @@
+{% render 'secondary-script', script: 'main-promo-popup.js' %}
+{% render 'secondary-script', script: 'secondary-popup-copy-button.js' %}
 {%- unless section.settings.mode == 'disabled' -%}
   <promo-popup
     data-test-mode="{% if section.settings.mode == 'testing' or section.settings.mode == 'success_testing' %}true{% else %}false{% endif %}"

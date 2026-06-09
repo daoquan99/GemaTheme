@@ -1,3 +1,5 @@
+{% render 'secondary-script', script: 'secondary-slider.js' %}
+{% render 'secondary-script', script: 'secondary-slideshow.js' %}
 {%- if section.settings.slide_height == 'adapt_image' and section.blocks.first.settings.image != blank -%}
   {%- style -%}
     @media screen and (max-width: 749px) {
