@@ -22,10 +22,10 @@
 {% liquid
   assign has_mobile_slider = false
   assign has_desktop_slider = false
-  if section.settings.slider_mobile and section.settings.columns_mobile > 0
+  if section.settings.slider_mobile and section.settings.columns_mobile > 0 and section.blocks.size > section.settings.columns_mobile
     assign has_mobile_slider = true
   endif
-  if section.settings.slider_desktop and section.settings.columns_desktop > 0
+  if section.settings.slider_desktop and section.settings.columns_desktop > 0 and section.blocks.size > section.settings.columns_desktop
     assign has_desktop_slider = true
   endif
 

@@ -1,3 +1,8 @@
+{% if script == 'secondary-splide.js' %}
+  <script>
+    window.gemaSplideVendorSrc = {{ 'secondary-splide-vendor.js' | asset_url | json }};
+  </script>
+{% endif %}
 <script>
   (function (src) {
     if (!src) return;
@@ -12,11 +17,24 @@
 
     state.loaded[src] = true;
 
+    var normalizeScriptSrc = function (url) {
+      if (!/^localhost$|^127\.0\.0\.1$/.test(window.location.hostname)) return url;
+
+      try {
+        var parsedUrl = new URL(url, window.location.href);
+        if (parsedUrl.pathname.indexOf('/cdn/shop/') === -1) return url;
+
+        return window.location.origin + parsedUrl.pathname + parsedUrl.search;
+      } catch (error) {
+        return url;
+      }
+    };
+
     var enqueue = function () {
       state.queue = state.queue.then(function () {
         return new Promise(function (resolve) {
           var script = document.createElement('script');
-          script.src = src;
+          script.src = normalizeScriptSrc(src);
           script.defer = true;
           script.setAttribute('data-secondary-script', src.split('/').pop().split('?')[0]);
           script.onload = resolve;
