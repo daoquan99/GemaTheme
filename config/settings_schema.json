@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "ThemeTemplates",
     "theme_version": "1.7.0",
-    "theme_author": "Shrine",
+    "theme_author": "Guma",
     "theme_documentation_url": "https://ThemeTemplates.com/customer/help-center",
     "theme_support_url": "https://ThemeTemplates.com/customer/help-center"
   },
@@ -12,7 +12,7 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Full theme guide can be viewed [here](https://dashboard.shrinesolutions.com/customer/help-center)."
+        "content": "Full theme guide can be viewed [here](https://dashboard.gumasolutions.com/customer/help-center)."
       }
     ]
   },

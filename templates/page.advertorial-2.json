@@ -1537,7 +1537,7 @@
                     "settings": {
                       "visibility": "always-display",
                       "button_label": "Check Availability ➻",
-                      "button_link": "https://shrine.io",
+                      "button_link": "https://guma.io",
                       "button_style_secondary": false,
                       "large_font_size": false,
                       "enable_custom_color": false,
@@ -3524,7 +3524,7 @@
                 "settings": {
                   "visibility": "always-display",
                   "button_label": "Get 40% OFF Today! ➻",
-                  "button_link": "https://shrine.io",
+                  "button_link": "https://guma.io",
                   "button_style_secondary": false,
                   "large_font_size": false,
                   "enable_custom_color": false,

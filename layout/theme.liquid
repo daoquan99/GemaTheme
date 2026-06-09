@@ -550,7 +550,7 @@
         const stickyAtc = document.querySelector('.sticky-atc');
         let bottomMargin = 50;
         if (stickyAtc) bottomMargin += stickyAtc.clientHeight;
-        const shrineAnimationsObserver = new IntersectionObserver(elements => {
+        const gumaAnimationsObserver = new IntersectionObserver(elements => {
           elements.forEach(element => {
             if (element.isIntersecting) {
               element.target.classList.add('animate--shown');
@@ -562,6 +562,7 @@
             {% endif %}
           })
         },  { rootMargin: `0px 0px -${bottomMargin}px 0px` })
+        window.gumaAnimationsObserver = gumaAnimationsObserver;
 
         function initAnimations(rootElement = document, isThemeEditorEvent = false) {
           const elementsToAnimate = rootElement.querySelectorAll('.animate-section');
@@ -573,7 +574,7 @@
               element.classList.add('animate--shown');
               return;
             } 
-            shrineAnimationsObserver.observe(element);
+            gumaAnimationsObserver.observe(element);
           })
         }
 

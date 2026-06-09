@@ -746,11 +746,11 @@
     splitTextNodes(heading, splitType);
 
     {% if block.settings.split_animate_on_scroll %}
-      // Hook into Shrine's animation system
+      // Hook into Guma's animation system
       const parentSection = heading.closest('.animate-section');
 
-      if (parentSection && window.shrineAnimationsObserver) {
-        // Use Shrine's existing observer
+      if (parentSection && window.gumaAnimationsObserver) {
+        // Use Guma's existing observer
         const mutationObserver = new MutationObserver((mutations) => {
           mutations.forEach(mutation => {
             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
@@ -802,11 +802,11 @@
   if (!heading) return;
 
   {% if block.settings.shiny_on_scroll %}
-    // Hook into Shrine's animation system
+    // Hook into Guma's animation system
     const parentSection = heading.closest('.animate-section');
 
-    if (parentSection && window.shrineAnimationsObserver) {
-      // Use Shrine's existing observer
+    if (parentSection && window.gumaAnimationsObserver) {
+      // Use Guma's existing observer
       const mutationObserver = new MutationObserver((mutations) => {
         mutations.forEach(mutation => {
           if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
@@ -956,11 +956,11 @@
     splitTextNodes(heading, blurType);
 
     {% if block.settings.blur_animate_on_scroll %}
-      // Hook into Shrine's animation system
+      // Hook into Guma's animation system
       const parentSection = heading.closest('.animate-section');
 
-      if (parentSection && window.shrineAnimationsObserver) {
-        // Use Shrine's existing observer
+      if (parentSection && window.gumaAnimationsObserver) {
+        // Use Guma's existing observer
         const mutationObserver = new MutationObserver((mutations) => {
           mutations.forEach(mutation => {
             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {

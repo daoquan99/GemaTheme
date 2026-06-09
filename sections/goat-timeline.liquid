@@ -280,7 +280,7 @@
       {% if section.settings.desktop_page_width != 'normal' %} {{ section.settings.desktop_page_width }}{% endif %}
     "
   >
-    <shrine-timeline
+    <guma-timeline
       id="Timeline-{{ section.id }}"
       class="timeline-container timeline-container--{{ section.settings.timeline_direction }}"
       data-direction="{{ section.settings.timeline_direction }}"
@@ -325,7 +325,7 @@
       "
     >
       {% content_for 'blocks' %}
-    </shrine-timeline>
+    </guma-timeline>
   </div>
 </div>
 

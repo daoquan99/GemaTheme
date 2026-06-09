@@ -4,6 +4,7 @@ Generated during Phase 1 after the local JSON, Liquid schema, and JavaScript syn
 Updated during Phase 2.1 after parser errors were fixed.
 Updated during Phase 2.2 after Shopify upload smoke testing passed.
 Updated during Phase 2.3 after browser interaction smoke testing passed.
+Updated during Phase 3.1 after the hybrid `main.js` scaffold passed validation.
 
 ## Summary
 
@@ -12,6 +13,7 @@ Updated during Phase 2.3 after browser interaction smoke testing passed.
 - Phase 2.1 fixed the dynamic HTML tag parser errors and the `snippets/facet-block.liquid` `details`/`div` mismatch.
 - Phase 2.2 fixed Shopify upload validation by converting JSON `display_id` settings from boolean `false` to empty strings.
 - Phase 2.3 fixed the `StickyHeader` compiled script syntax error in `sections/header.liquid`.
+- Phase 3.1 reduced `assets/main.js` obfuscation while keeping Theme Check unchanged.
 - Remaining warnings are non-blocking cleanup items.
 
 ## Fixed Errors

@@ -458,7 +458,7 @@
                 "type": "heading",
                 "settings": {
                   "visibility": "always-display",
-                  "title": "<a href=\"https://shrine.io\" title=\"https://shrine.io\">Is Shrine Pro the best theme in the market?</a>",
+                  "title": "<a href=\"https://guma.io\" title=\"https://guma.io\">Is Guma Pro the best theme in the market?</a>",
                   "heading_size": "custom",
                   "custom_desktop_size": 14,
                   "custom_mobile_size": 28,
@@ -562,7 +562,7 @@
                 "type": "heading",
                 "settings": {
                   "visibility": "always-display",
-                  "title": "Shrine users noticed a 39% increase in their cvr",
+                  "title": "Guma users noticed a 39% increase in their cvr",
                   "heading_size": "custom",
                   "custom_desktop_size": 14,
                   "custom_mobile_size": 28,
@@ -666,7 +666,7 @@
                 "type": "heading",
                 "settings": {
                   "visibility": "always-display",
-                  "title": "Shrine Pro users noticed a 67% incfease in their cvr",
+                  "title": "Guma Pro users noticed a 67% incfease in their cvr",
                   "heading_size": "custom",
                   "custom_desktop_size": 14,
                   "custom_mobile_size": 28,
@@ -4399,7 +4399,7 @@
                     "settings": {
                       "visibility": "always-display",
                       "button_label": "Check Availability",
-                      "button_link": "https://shrine.io",
+                      "button_link": "https://guma.io",
                       "button_style_secondary": false,
                       "large_font_size": false,
                       "enable_custom_color": false,

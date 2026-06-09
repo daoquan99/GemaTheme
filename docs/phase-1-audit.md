@@ -4,7 +4,7 @@
 
 - Source theme: `D:\Projects\ThemeTemplates`
 - New theme repo: `D:\Projects\GemaTheme`
-- Source version metadata: ThemeTemplates 1.7.0 by Shrine.
+- Source version metadata: ThemeTemplates 1.7.0 by Guma.
 - Rebuild strategy: clone first, then clean and rewrite.
 
 ## Imported Theme Inventory

@@ -46,7 +46,7 @@
       assign plan_adj_val = plan_adj.price
     endif
   %}
-  <shrine-subscription-widget
+  <guma-subscription-widget
     id="SubscriptionWidget-{{ section.id }}"
     class="subscription-widget subscription-widget--style-{{ block.settings.style }} accent-color-{{ block.settings.color_scheme }} display-block full-width{% if block.settings.first_displayed_option == 'subscription' %} subscription-widget--sub-first{% endif %}{% if block.settings.show_selected_indicators and block.settings.style == 'horizontal' %} subscription-widget--show-indicators{% endif %}"
     data-first-selling-plan-id="{{ first_selling_plan_id }}"
@@ -445,7 +445,7 @@
         </div>
       </div>
     </div>
-  </shrine-subscription-widget>
+  </guma-subscription-widget>
 {% endif %}
 
 {% schema %}
